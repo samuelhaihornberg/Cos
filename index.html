@@ -1,17 +1,22 @@
 <!DOCTYPE html>
 <html lang="fr">
+↕️
 <head>
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>hellow world — co & cos</title>
+	<title>hello world — COS v2 (Connections of Synergy)</title>
 	<style>
 		:root {
-			--bg: radial-gradient(circle at 20% 20%, #1e1b4b, #090d16 60%, #17092b);
+			--bg: radial-gradient(circle at 50% 30%, #0b0f1d, #030508 75%, #010204);
 			--bd: #38bdf8;
 			--sc: 1;
 			--sub: #7dd3fc;
 		}
 		* { box-sizing: border-box; margin: 0; padding: 0; }
+
+		/* Masquage strict du bloc logique COS v2 dans le rendu visuel */
+		Value, co { display: none !important; }
+
 		body {
 			min-height: 100vh;
 			display: grid;
@@ -25,12 +30,17 @@
 			position: relative;
 			z-index: 2;
 			width: min(92vw, 720px);
-			padding: 32px 24px;
+			padding: 36px 24px;
 			border-radius: 16px;
-			background: rgba(17, 24, 39, 0.9);
+			background: rgba(7, 10, 18, 0.84);
+			backdrop-filter: blur(8px);
 			border: 2px solid var(--bd);
 			text-align: center;
+			cursor: pointer;
+			box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+			transition: border-color 0.3s ease, transform 0.15s ease;
 		}
+		.box:active { transform: scale(0.99); }
 		h1 {
 			font-size: clamp(28px, 6vw, 52px);
 			letter-spacing: 3px;
@@ -43,92 +53,228 @@
 		}
 		p { margin-top: 10px; color: var(--sub); font-size: 13px; }
 		button {
-			margin-top: 20px;
-			padding: 10px 20px;
+			margin-top: 22px;
+			padding: 10px 22px;
 			border: 0;
 			border-radius: 8px;
 			background: linear-gradient(90deg, #ec4899, #facc15, #06b6d4);
-			color: #090d16;
+			color: #030508;
 			font-family: inherit;
 			font-weight: 800;
 			cursor: pointer;
 		}
-		canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+		canvas {
+			position: fixed;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			pointer-events: none;
+			z-index: 1;
+		}
 	</style>
 </head>
-<body data-cos=" BODY1 ">
-	<!-- Bibliothèque : règle de la règle uniquement (co = connexion, cos = connexions) -->
-	<canvas id="fx" data-cos=" FX1 "></canvas>
-	<div class="box" data-cos=" BOX1 ">
-		<h1 data-cos=" H1 ">hellow world</h1>
-		<p data-cos=" P1 ">HTML ↔️ CSS ↔️ JS</p>
-		<button id="btn" data-cos=" BTN1 ">Déclencher</button>
+↕️
+<body data-cos="BODY1">
+	<canvas id="fx" data-cos="FX1"></canvas>
+
+	<div class="box" data-cos="BOX1" title="Cliquez sur la bannière pour accélérer les fils ondulatoires">
+		<h1 data-cos="H1">hello world</h1>
+		<p data-cos="P1">HTML ↔️ CSS ↔️ JS · COS v2</p>
+		<button id="btn" data-cos="BTN1">Déclencher</button>
 	</div>
 
-	<cos>
-		<co> BTN1 ↔️ JS1 </co>
-		<co> BTN1 ↔️ FX1 </co>
-		<co> BTN1 ↔️ AU1 </co>
-		<co> JS1 ↔️ C1 </co>
-		<co> C1 ↔️ BODY1 </co>
-		<co> C1 ↔️ BOX1 </co>
-		<co> C1 ↔️ H1 </co>
-		<co> C1 ↔️ P1 </co>
-	</cos>
-
 	<script>
-		const r = document.documentElement, m = {}, fx = document.getElementById("fx"), ctx = fx.getContext("2d"), pts = [];
-		let on = false, ac;
-		document.querySelectorAll("[data-cos]").forEach(el => m[el.dataset.cos.trim()] = el);
-		const liens = {};
-		document.querySelectorAll("cos co").forEach(co => {
-			const [a, b] = co.textContent.split("↔️").map(s => s.trim());
-			(liens[a] ||= []).push(b);
+		/* =========================================================
+		   MOTEUR COS v2 — Connections of Synergy (Syntaxor Core)
+		   ========================================================= */
+		function compilerCOSv2(sourceHTML) {
+			const valueMatch = sourceHTML.match(/<Value>([\s\S]*?)<\/Value>/i);
+			const blocValue = valueMatch ? valueMatch[1] : "";
+
+			const chaines = [];
+			const regexCo = /<co\s*([^>\s]+)\s*>/gi;
+			let match;
+
+			while ((match = regexCo.exec(blocValue)) !== null) {
+				const noeuds = match[1].split("↔️").map(n => n.trim()).filter(Boolean);
+				if (noeuds.length >= 2) chaines.push(noeuds);
+			}
+
+			const synergie = {};
+			chaines.forEach(chaine => {
+				for (let i = 0; i < chaine.length - 1; i++) {
+					const src = chaine[i];
+					const dst = chaine[i + 1];
+					(synergie[src] ||= new Set()).add(dst);
+				}
+			});
+
+			return { chaines, synergie };
+		}
+
+		// Nettoyage des opérateurs verticaux ↕️ du DOM pour un affichage 100% propre
+		document.body.childNodes.forEach(node => {
+			if (node.nodeType === Node.TEXT_NODE && node.textContent.includes("↕️")) {
+				node.textContent = node.textContent.replace(/↕️/g, "");
+			}
 		});
+		document.documentElement.childNodes.forEach(node => {
+			if (node.nodeType === Node.TEXT_NODE && node.textContent.includes("↕️")) {
+				node.textContent = node.textContent.replace(/↕️/g, "");
+			}
+		});
+
+		// Compilation en direct du bloc <Value> présent dans la page
+		const { synergie } = compilerCOSv2(document.documentElement.innerHTML);
+
+		// Indexation des éléments HTML liés via data-cos
+		const nodes = {};
+		document.querySelectorAll("[data-cos]").forEach(el => {
+			nodes[el.dataset.cos.trim()] = el;
+		});
+
+		// Initialisation Canvas, Ondes et Audio
+		const root = document.documentElement;
+		const fx = document.getElementById("fx");
+		const ctx = fx.getContext("2d");
+		const pts = [];
+		let on = false, ac;
+		let wavePhase = 0, waveSpeed = 0.025, waveBoost = 0;
+
 		const resize = () => { fx.width = innerWidth; fx.height = innerHeight; };
-		addEventListener("resize", resize); resize();
-		const act = {
+		addEventListener("resize", resize);
+		resize();
+
+		// Définition des actions par nœud logique
+		const actions = {
 			JS1: () => { on = !on; },
 			C1: () => {
-				r.style.setProperty("--bg", on ? "radial-gradient(circle at 80% 25%, #3b0764, #0c192e 60%, #06283d)" : "radial-gradient(circle at 20% 20%, #1e1b4b, #090d16 60%, #17092b)");
-				r.style.setProperty("--bd", on ? "#facc15" : "#38bdf8");
-				r.style.setProperty("--sc", on ? "1.06" : "1");
-				r.style.setProperty("--sub", on ? "#fde047" : "#7dd3fc");
-				if (m.P1) m.P1.textContent = on ? "hellow world actif" : "HTML ↔️ CSS ↔️ JS";
+				root.style.setProperty("--bg", on
+					? "radial-gradient(circle at 50% 30%, #17092b, #04060c 75%, #010204)"
+					: "radial-gradient(circle at 50% 30%, #0b0f1d, #030508 75%, #010204)");
+				root.style.setProperty("--bd", on ? "#facc15" : "#38bdf8");
+				root.style.setProperty("--sc", on ? "1.06" : "1");
+				root.style.setProperty("--sub", on ? "#fde047" : "#7dd3fc");
+				if (nodes.P1) {
+					nodes.P1.textContent = on ? "Synergie COS v2 active · ondes accélérées" : "HTML ↔️ CSS ↔️ JS · COS v2";
+				}
 			},
 			FX1: ({ x, y }) => {
+				waveBoost = Math.min(waveBoost + 0.14, 0.45);
 				const cols = ["#ff2a85", "#00f5d4", "#fee440", "#9b5de5", "#4ade80"];
 				for (let i = 0; i < 40; i++) {
-					const a = (Math.PI * 2 * i) / 40, v = 2 + Math.random() * 4.5;
+					const a = (Math.PI * 2 * i) / 40;
+					const v = 2 + Math.random() * 4.5;
 					pts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c: cols[i % 5] });
 				}
 			},
 			AU1: () => {
 				ac = ac || new (AudioContext || webkitAudioContext)();
-				const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+				const t = ac.currentTime;
+				const o = ac.createOscillator();
+				const g = ac.createGain();
 				o.type = "square";
 				o.frequency.setValueAtTime(340, t);
 				o.frequency.exponentialRampToValueAtTime(920, t + 0.15);
 				g.gain.setValueAtTime(0.06, t);
 				g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
-				o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.16);
+				o.connect(g);
+				g.connect(ac.destination);
+				o.start(t);
+				o.stop(t + 0.16);
 			}
 		};
-		const run = (k, p, seen = new Set()) => {
-			if (seen.has(k)) return; seen.add(k);
-			if (act[k]) act[k](p);
-			(liens[k] || []).forEach(nxt => run(nxt, p, seen));
+
+		// Propagateur de synergie (avec protection anti-boucle infinie)
+		const runSynergy = (key, payload, visited = new Set()) => {
+			if (visited.has(key)) return;
+			visited.add(key);
+			if (actions[key]) actions[key](payload);
+			if (synergie[key]) {
+				synergie[key].forEach(nextKey => runSynergy(nextKey, payload, visited));
+			}
 		};
+
+		// Rendu des fils ondulatoires
+		function drawWaves() {
+			const waveCount = 7;
+			wavePhase += waveSpeed + waveBoost;
+			waveBoost *= 0.96;
+
+			for (let w = 0; w < waveCount; w++) {
+				ctx.beginPath();
+				const baseY = (fx.height / (waveCount + 1)) * (w + 1);
+				const amp = 22 + w * 6 + waveBoost * 90;
+				const freq = 0.004 + w * 0.0008;
+
+				ctx.strokeStyle = w % 2 === 0
+					? `rgba(56, 189, 248, ${0.14 + waveBoost * 0.4})`
+					: `rgba(192, 132, 252, ${0.12 + waveBoost * 0.4})`;
+				ctx.lineWidth = 1.5;
+
+				for (let x = 0; x <= fx.width; x += 12) {
+					const y = baseY + Math.sin(x * freq + wavePhase + w * 0.9) * amp;
+					if (x === 0) ctx.moveTo(x, y);
+					else ctx.lineTo(x, y);
+				}
+				ctx.stroke();
+			}
+		}
+
+		// Boucle principale 60 FPS
 		(function loop() {
 			ctx.clearRect(0, 0, fx.width, fx.height);
+			drawWaves();
+
 			for (let i = pts.length - 1; i >= 0; i--) {
-				const p = pts[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.life -= 0.025;
+				const p = pts[i];
+				p.x += p.vx;
+				p.y += p.vy;
+				p.vy += 0.06;
+				p.life -= 0.025;
 				if (p.life <= 0) { pts.splice(i, 1); continue; }
-				ctx.globalAlpha = p.life; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, 3.5, 3.5);
+				ctx.globalAlpha = p.life;
+				ctx.fillStyle = p.c;
+				ctx.fillRect(p.x, p.y, 3.5, 3.5);
 			}
-			ctx.globalAlpha = 1; requestAnimationFrame(loop);
+			ctx.globalAlpha = 1;
+			requestAnimationFrame(loop);
 		})();
-		m.BTN1.addEventListener("click", e => run("BTN1", { x: e.clientX || innerWidth / 2, y: e.clientY || innerHeight / 2 }));
+
+		const getCoords = e => ({
+			x: e.clientX || innerWidth / 2,
+			y: e.clientY || innerHeight / 2
+		});
+
+		nodes.BTN1.addEventListener("click", e => {
+			e.stopPropagation();
+			runSynergy("BTN1", getCoords(e));
+		});
+
+		nodes.BOX1.addEventListener("click", e => {
+			runSynergy("BOX1", getCoords(e));
+		});
 	</script>
+↕️
+	<Value>
+	↕️
+	<cos BTN1↔️JS1↔️C1↔️BODY1>
+		<cos BTN1↔️FX1>
+			<cos BTN1↔️AU1>
+				<cos BOX1↔️FX1>
+					<cos C1↔️BOX1>
+						<cos C1↔️H1>
+							<cos C1↔️P1>
+							</cos>
+						</cos>
+					</cos>
+				</cos>
+			</cos>
+		</cos>
+	</cos>
+	↕️
+</Value>
+
 </body>
+↕️
 </html>
