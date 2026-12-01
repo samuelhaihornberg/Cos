@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="fr">
-↕️
 <head>
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -73,7 +72,6 @@
 		}
 	</style>
 </head>
-↕️
 <body data-cos="BODY1">
 	<canvas id="fx" data-cos="FX1"></canvas>
 
@@ -184,19 +182,9 @@
 		}
 
 		function compilerCOSv21(sourceHTML) {
-			// Nettoyage des opérateurs verticaux ↕️ hors du rendu
-			[document.documentElement, document.body].forEach(rootNode => {
-				rootNode.childNodes.forEach(node => {
-					if (node.nodeType === Node.TEXT_NODE && node.textContent.includes("↕️")) {
-						node.textContent = node.textContent.replace(/↕️/g, "");
-					}
-				});
-			});
-
 			const valueMatch = sourceHTML.match(/<Value>([\s\S]*?)<\/Value>/i);
 			const blocValue = valueMatch ? valueMatch[1] : "";
 
-			// Capture <cos_btn1> value ↔️ attributs ↔️ tasks </cos_btn1>
 			const graphe = {};
 			const regexTag = /<cos_([a-z0-9_]+)>([\s\S]*?)<\/cos_\1>/gi;
 			let match;
@@ -220,7 +208,6 @@
 			return graphe;
 		}
 
-		// Détermine automatiquement le type de bibliothèque à appeler selon le préfixe (JS1 -> JS, FX1 -> FX, P1 -> DOM)
 		function getTypeFromId(id) {
 			const prefix = id.replace(/[0-9]+$/, "");
 			return COS_LIB[prefix] ? prefix : "DOM";
@@ -228,9 +215,7 @@
 
 		const grapheSynergie = compilerCOSv21(document.documentElement.innerHTML);
 
-		// Exécuteur récursif appelant la bibliothèque COS_LIB
 		function executerSynergie(nodeId, payload, visited = new Set()) {
-			const visitKey = nodeId + "_" + visited.size;
 			if (visited.has(nodeId)) return;
 			visited.add(nodeId);
 
@@ -311,18 +296,15 @@
 			executerSynergie("BOX1", getCoords(e));
 		});
 	</script>
-↕️
+
 	<Value>
-	↕️
-	<cos_btn1> none ↔️ role=trigger ↔️ JS1, FX1, AU1 </cos_btn1>
-	<cos_box1> none ↔️ zone=banner ↔️ FX1 </cos_box1>
-	<cos_js1> toggle ↔️ log=BasculeEtat ↔️ C1, P1 </cos_js1>
-	<cos_c1> sync ↔️ bdOn=#facc15, bdOff=#38bdf8, scaleOn=1.06 ↔️ BODY1, BOX1, H1 </cos_c1>
-	<cos_fx1> burst ↔️ count=45, boost=0.16 ↔️ none </cos_fx1>
-	<cos_au1> synth ↔️ wave=square, f1=340, f2=920 ↔️ none </cos_au1>
-	<cos_p1> statusText ↔️ on=Synergie COS v2.1 active · ondes accélérées, off=HTML ↔️ CSS ↔️ JS · COS v2.1 ↔️ none </cos_p1>
-	↕️
+		<cos_btn1> none ↔️ role=trigger ↔️ JS1, FX1, AU1 </cos_btn1>
+		<cos_box1> none ↔️ zone=banner ↔️ FX1 </cos_box1>
+		<cos_js1> toggle ↔️ log=BasculeEtat ↔️ C1, P1 </cos_js1>
+		<cos_c1> sync ↔️ bdOn=#facc15, bdOff=#38bdf8, scaleOn=1.06 ↔️ BODY1, BOX1, H1 </cos_c1>
+		<cos_fx1> burst ↔️ count=45, boost=0.16 ↔️ none </cos_fx1>
+		<cos_au1> synth ↔️ wave=square, f1=340, f2=920 ↔️ none </cos_au1>
+		<cos_p1> statusText ↔️ on=Synergie COS v2.1 active · ondes accélérées, off=HTML ↔️ CSS ↔️ JS · COS v2.1 ↔️ none </cos_p1>
 	</Value>
 </body>
-↕️
 </html>
