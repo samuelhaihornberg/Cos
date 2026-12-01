@@ -1,432 +1,57 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>hello world — COS v2.2 (Synergie Complète)</title>
-	<style>
-		:root {
-			--bg: radial-gradient(circle at 50% 30%, #0b0f1d, #030508 75%, #010204);
-			--bd: #38bdf8;
-			--glow: rgba(56, 189, 248, 0.25);
-			--sc: 1;
-			--sub: #7dd3fc;
-		}
-		* { box-sizing: border-box; margin: 0; padding: 0; }
-
-		body {
-			min-height: 100vh;
-			display: grid;
-			place-items: center;
-			background: var(--bg);
-			color: #fff;
-			font-family: monospace;
-			overflow: hidden;
-			transition: background 0.4s ease;
-		}
-		.box {
-			position: relative;
-			z-index: 2;
-			width: min(92vw, 720px);
-			padding: 36px 24px;
-			border-radius: 16px;
-			background: rgba(7, 10, 18, 0.85);
-			backdrop-filter: blur(10px);
-			border: 2px solid var(--bd);
-			text-align: center;
-			cursor: pointer;
-			box-shadow: 0 20px 55px rgba(0, 0, 0, 0.9), 0 0 32px var(--glow);
-			transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
-		}
-		.box.shockwave {
-			transform: scale(1.03);
-		}
-		h1 {
-			font-size: clamp(28px, 6vw, 52px);
-			letter-spacing: 3px;
-			background: linear-gradient(90deg, #38bdf8, #f472b6, #facc15, #4ade80, #c084fc);
-			-webkit-background-clip: text;
-			background-clip: text;
-			color: transparent;
-			transform: scale(var(--sc));
-			transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-		}
-		p { margin-top: 10px; color: var(--sub); font-size: 13px; transition: color 0.3s ease; }
-		.stats {
-			margin-top: 12px;
-			font-size: 11px;
-			color: #64748b;
-			letter-spacing: 1px;
-		}
-		button {
-			margin-top: 22px;
-			padding: 12px 26px;
-			border: 0;
-			border-radius: 8px;
-			background: linear-gradient(90deg, #ec4899, #facc15, #06b6d4);
-			color: #030508;
-			font-family: inherit;
-			font-weight: 900;
-			font-size: 14px;
-			letter-spacing: 1px;
-			cursor: pointer;
-			box-shadow: 0 0 20px rgba(236, 72, 153, 0.4);
-			transition: transform 0.12s ease, filter 0.2s ease;
-		}
-		button:hover { filter: brightness(1.12); }
-		button:active { transform: scale(0.95); }
-		canvas {
-			position: fixed;
-			inset: 0;
-			width: 100%;
-			height: 100%;
-			pointer-events: none;
-			z-index: 1;
-		}
-	</style>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>hello world — COS v3.3 SFX Studio</title>
+	<style>:root{--c0:#0b0f1d;--bd:#38bdf8;--glow:rgba(56,189,248,.25);--sc:1;--sub:#7dd3fc;--hue:0deg}*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,var(--c0),#030508 75%,#010204);color:#fff;font-family:monospace;overflow:hidden;filter:hue-rotate(var(--hue))}#SMART1{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:3;padding:6px 14px;border-radius:99px;background:rgba(15,23,42,.9);border:1px solid var(--bd);font-size:11px;white-space:nowrap;cursor:pointer;display:flex;gap:8px;align-items:center}#BOX1{position:relative;z-index:2;width:min(92vw,720px);padding:32px 20px;border-radius:16px;background:rgba(7,10,18,.85);backdrop-filter:blur(10px);border:2px solid var(--bd);text-align:center;cursor:pointer;box-shadow:0 20px 55px rgba(0,0,0,.9),0 0 32px var(--glow);transition:.15s}#BOX1.sw{transform:scale(1.04) rotate(-.6deg)}#BOX1.gl{box-shadow:-4px 0 #ff2a85,4px 0 #00f5d4,0 0 40px var(--glow)}h1{font-size:clamp(28px,6vw,52px);letter-spacing:3px;background:linear-gradient(90deg,#38bdf8,#f472b6,#facc15,#4ade80,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;transform:scale(var(--sc));transition:.2s cubic-bezier(.34,1.56,.64,1)}p{margin-top:8px;color:var(--sub);font-size:13px}#ST1{margin-top:10px;font-size:11px;color:#64748b;letter-spacing:1px}.pads{display:flex;justify-content:center;gap:8px;margin-top:16px}.pad{padding:8px 12px;border-radius:8px;border:1px solid var(--bd);background:rgba(56,189,248,.12);color:#fff;font:700 11px monospace;cursor:pointer;transition:.1s}.pad:active{transform:scale(.9);background:var(--bd);color:#030508}#BTN1{margin-top:16px;padding:12px 26px;border:0;border-radius:8px;background:linear-gradient(90deg,#ec4899,#facc15,#06b6d4);color:#030508;font:900 14px monospace;letter-spacing:1px;cursor:pointer;box-shadow:0 0 20px rgba(236,72,153,.4)}#BTN1:active{transform:scale(.95)}canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}</style>
 </head>
-<body data-cos="BODY1">
-	<canvas id="fx" data-cos="FX1"></canvas>
-
-	<div class="box" data-cos="BOX1" title="Cliquez sur la bannière pour booster les ondes">
-		<h1 data-cos="H1">hello world</h1>
-		<p data-cos="P1">HTML ↔️ CSS ↔️ JS · COS v2.2</p>
-		<div class="stats" data-cos="STAT1">Synergies déclenchées : 0</div>
-		<button id="btn" data-cos="BTN1">Déclencher</button>
+<body>
+	<div id="SMART1" data-cos="SMART1" role="button" tabindex="0">
+		<strong>Studio SFX</strong>
+		<span>COS v3.3 · Synth · Vidéo FX</span>
 	</div>
-
-	<!-- =========================================================
-	     MATRICE COS v2.2 : <cos_id> value ↔️ attributs ↔️ tasks </cos_id>
-	     Toutes les fonctions, valeurs, attributs et tâches interconnectés
-	     ========================================================= -->
-	<script type="text/cos" id="cos-matrix">
-		<Value>
-			<cos_btn1> trigger ↔️ source=button, priority=high ↔️ JS1, FX1, FX2, AU1, AU2, SHOCK1 </cos_btn1>
-			<cos_box1> pulse ↔️ source=banner, boostOnly=true ↔️ FX3, AU3, WAVE1 </cos_box1>
-			<cos_js1> toggle ↔️ counter=true, label=SynergieMaster ↔️ C1, C2, P1, STAT1 </cos_js1>
-			<cos_c1> themeSync ↔️ bdOn=#facc15, bdOff=#38bdf8, glowOn=rgba(250,204,21,0.35), glowOff=rgba(56,189,248,0.25) ↔️ BODY1, BOX1 </cos_c1>
-			<cos_c2> titleScale ↔️ scaleOn=1.08, scaleOff=1.0 ↔️ H1 </cos_c2>
-			<cos_fx1> fireworkMain ↔️ count=90, speed=7.5, gravity=0.09, size=4.5 ↔️ WAVE1 </cos_fx1>
-			<cos_fx2> fireworkSpark ↔️ count=55, speed=11, gravity=0.14, delay=140, size=2.5 ↔️ none </cos_fx2>
-			<cos_fx3> miniBurst ↔️ count=28, speed=4.5, gravity=0.05, size=3 ↔️ none </cos_fx3>
-			<cos_wave1> accelerate ↔️ boost=0.22, maxBoost=0.55 ↔️ none </cos_wave1>
-			<cos_au1> chordLead ↔️ wave=sawtooth, f1=330, f2=880, dur=0.28, gain=0.12 ↔️ none </cos_au1>
-			<cos_au2> chordHarm ↔️ wave=triangle, f1=495, f2=1320, dur=0.35, gain=0.10, delay=0.06 ↔️ none </cos_au2>
-			<cos_au3> blipWave ↔️ wave=sine, f1=260, f2=520, dur=0.14, gain=0.08 ↔️ none </cos_au3>
-			<cos_shock1> shockwave ↔️ duration=180, class=shockwave ↔️ none </cos_shock1>
-			<cos_p1> statusText ↔️ on=FEUX & SON ACTIFS · SYNERGIE MAXIMALE, off=HTML ↔️ CSS ↔️ JS · COS v2.2 ↔️ none </cos_p1>
-			<cos_stat1> counterText ↔️ prefix=Synergies déclenchées :  ↔️ none </cos_stat1>
-		</Value>
+	<canvas id="fx"></canvas>
+	<div id="BOX1" data-cos="BOX1">
+		<h1>hello world</h1>
+		<p id="P1">HTML | CSS | JS · COS v3.3 SFX</p>
+		<div id="ST1">Synergies : 0 | Note : C4</div>
+		<div class="pads">
+			<button class="pad" data-cos="PAD1">DO</button>
+			<button class="pad" data-cos="PAD2">MI</button>
+			<button class="pad" data-cos="PAD3">SOL</button>
+			<button class="pad" data-cos="PAD4">SI</button>
+		</div>
+		<button id="BTN1" data-cos="BTN1">Déclencher Full SFX</button>
+	</div>
+	<script type="text/cos" id="cm">
+		@BTN1:tg|0|JS1,FX1,FX2,RG1,BM1,AU1,AU2,AU4,SH1,GL1,WV1
+		@BOX1,SMART1:pl|0|FX3,RG2,AU3,WV1,JS2
+		@PAD1:nt|261.6;DO4|AU5,RG2,BM1,JS2
+		@PAD2:nt|329.6;MI4|AU5,RG2,BM1,JS2
+		@PAD3:nt|392;SOL4|AU5,RG2,BM1,JS2
+		@PAD4:nt|493.9;SI4|AU5,RG2,GL1,JS2
+		@JS1:tg|1|C1,C2,P1,ST1
+		@JS2:ct|1|ST1
+		@C1:th|#240b36;#0b0f1d;#facc15;#38bdf8;rgba(250,204,21,.35);rgba(56,189,248,.25);#fde047;#7dd3fc|0
+		@C2:sc|1.08;1|0
+		@FX1:fw|95;8;.09;4.5;0|0
+		@FX2:fw|60;11;.14;2.5;130|0
+		@FX3:fw|30;5;.05;3;0|0
+		@RG1:rg|3;180;#facc15|0
+		@RG2:rg|1;110;#38bdf8|0
+		@BM1:bm|6;#f472b6|0
+		@WV1:ac|.25;.65|0
+		@AU1:os|sawtooth;220;880;.32;.12;0|0
+		@AU2:os|triangle;440;1320;.38;.1;.05|0
+		@AU3:os|sine;260;520;.14;.08;0|0
+		@AU4:os|square;110;55;.25;.09;0|0
+		@AU5:nt|1.5;.22;.14|0
+		@SH1:sh|sw;180|0
+		@GL1:sh|gl;220|0
+		@P1:tx|STUDIO SFX & SYNTH ACTIFS · SYNERGIE MAXIMALE;HTML | CSS | JS · COS v3.3 SFX|0
+		@ST1:ct|Synergies : |0
 	</script>
-
-	<script>
-		/* =========================================================
-		   1. BIBLIOTHÈQUE COS_LIB v2.2 (Audio débloqué + Feux d'artifice)
-		   ========================================================= */
-		const root = document.documentElement;
-		const fx = document.getElementById("fx");
-		const ctx = fx.getContext("2d");
-		const pts = [];
-		let stateOn = false;
-		let synergyCount = 0;
-		let ac = null;
-		let wavePhase = 0, waveSpeed = 0.025, waveBoost = 0;
-
-		const nodes = {};
-		document.querySelectorAll("[data-cos]").forEach(el => {
-			nodes[el.dataset.cos.trim().toUpperCase()] = el;
-		});
-
-		function getAudioContext() {
-			if (!ac) {
-				const AudioCtx = window.AudioContext || window.webkitAudioContext;
-				if (AudioCtx) ac = new AudioCtx();
-			}
-			if (ac && ac.state === "suspended") {
-				ac.resume();
-			}
-			return ac;
-		}
-
-		function spawnFirework(x, y, count, maxSpeed, gravity, size) {
-			const cols = ["#ff2a85", "#00f5d4", "#fee440", "#9b5de5", "#4ade80", "#fb923c", "#ffffff"];
-			for (let i = 0; i < count; i++) {
-				const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
-				const velocity = 1.8 + Math.random() * maxSpeed;
-				pts.push({
-					x,
-					y,
-					vx: Math.cos(angle) * velocity,
-					vy: Math.sin(angle) * velocity,
-					gravity,
-					size,
-					life: 1,
-					decay: 0.012 + Math.random() * 0.012,
-					color: cols[Math.floor(Math.random() * cols.length)]
-				});
-			}
-		}
-
-		const COS_LIB = {
-			// Logique & Compteur
-			JS: ({ value, attributs, tasks }) => {
-				if (value === "toggle") stateOn = !stateOn;
-				if (attributs.counter) synergyCount++;
-				return tasks;
-			},
-
-			// Styles CSS dynamiques
-			C: ({ value, attributs, tasks }) => {
-				if (value === "themeSync") {
-					root.style.setProperty("--bg", stateOn
-						? "radial-gradient(circle at 50% 30%, #240b36, #060913 75%, #010204)"
-						: "radial-gradient(circle at 50% 30%, #0b0f1d, #030508 75%, #010204)");
-					root.style.setProperty("--bd", stateOn ? (attributs.bdOn || "#facc15") : (attributs.bdOff || "#38bdf8"));
-					root.style.setProperty("--glow", stateOn ? attributs.glowOn : attributs.glowOff);
-					root.style.setProperty("--sub", stateOn ? "#fde047" : "#7dd3fc");
-				}
-				if (value === "titleScale") {
-					root.style.setProperty("--sc", stateOn ? (attributs.scaleOn || "1.08") : (attributs.scaleOff || "1"));
-				}
-				return tasks;
-			},
-
-			// Feux d'artifice multi-salves
-			FX: ({ attributs, tasks, payload }) => {
-				const count = parseInt(attributs.count || "60", 10);
-				const speed = parseFloat(attributs.speed || "6");
-				const gravity = parseFloat(attributs.gravity || "0.08");
-				const size = parseFloat(attributs.size || "4");
-				const delay = parseInt(attributs.delay || "0", 10);
-
-				const launch = () => {
-					const offsetX = delay > 0 ? (Math.random() - 0.5) * 140 : 0;
-					const offsetY = delay > 0 ? (Math.random() - 0.5) * 90 : 0;
-					spawnFirework(payload.x + offsetX, payload.y + offsetY, count, speed, gravity, size);
-				};
-
-				if (delay > 0) setTimeout(launch, delay);
-				else launch();
-
-				return tasks;
-			},
-
-			// Accélération des fils ondulatoires
-			WAVE: ({ attributs, tasks }) => {
-				const boost = parseFloat(attributs.boost || "0.18");
-				const maxBoost = parseFloat(attributs.maxBoost || "0.5");
-				waveBoost = Math.min(waveBoost + boost, maxBoost);
-				return tasks;
-			},
-
-			// Synthèse Audio polyphonique
-			AU: ({ attributs, tasks }) => {
-				const audio = getAudioContext();
-				if (!audio) return tasks;
-
-				const delay = parseFloat(attributs.delay || "0");
-				const dur = parseFloat(attributs.dur || "0.25");
-				const f1 = parseFloat(attributs.f1 || "340");
-				const f2 = parseFloat(attributs.f2 || "920");
-				const gainVal = parseFloat(attributs.gain || "0.1");
-				const wave = attributs.wave || "sawtooth";
-
-				const startTime = audio.currentTime + delay;
-				const osc = audio.createOscillator();
-				const gain = audio.createGain();
-
-				osc.type = wave;
-				osc.frequency.setValueAtTime(f1, startTime);
-				osc.frequency.exponentialRampToValueAtTime(f2, startTime + dur);
-
-				gain.gain.setValueAtTime(0.001, startTime);
-				gain.gain.linearRampToValueAtTime(gainVal, startTime + 0.02);
-				gain.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
-
-				osc.connect(gain);
-				gain.connect(audio.destination);
-				osc.start(startTime);
-				osc.stop(startTime + dur + 0.02);
-
-				return tasks;
-			},
-
-			// Onde de choc CSS sur la bannière
-			SHOCK: ({ attributs, tasks }) => {
-				const box = nodes.BOX1;
-				if (box) {
-					const cls = attributs.class || "shockwave";
-					const duration = parseInt(attributs.duration || "180", 10);
-					box.classList.add(cls);
-					setTimeout(() => box.classList.remove(cls), duration);
-				}
-				return tasks;
-			},
-
-			// Textes & Compteurs DOM
-			DOM: ({ targetId, value, attributs, tasks }) => {
-				const el = nodes[targetId];
-				if (!el) return tasks;
-				if (value === "statusText") {
-					el.textContent = stateOn ? attributs.on : attributs.off;
-				} else if (value === "counterText") {
-					el.textContent = (attributs.prefix || "") + synergyCount;
-				} else if (value && value !== "none" && value !== "trigger" && value !== "pulse") {
-					el.textContent = value;
-				}
-				return tasks;
-			}
-		};
-
-		/* =========================================================
-		   2. PARSEUR <cos_id> value ↔️ attributs ↔️ tasks </cos_id>
-		   ========================================================= */
-		function parseAttributs(raw) {
-			const attrs = {};
-			if (!raw || raw === "none" || raw === "-") return attrs;
-			raw.split(",").forEach(pair => {
-				const eqIdx = pair.indexOf("=");
-				if (eqIdx === -1) {
-					const k = pair.trim();
-					if (k) attrs[k] = true;
-				} else {
-					const k = pair.slice(0, eqIdx).trim();
-					const v = pair.slice(eqIdx + 1).trim();
-					if (k) attrs[k] = v;
-				}
-			});
-			return attrs;
-		}
-
-		function compilerCOS() {
-			const matrixEl = document.getElementById("cos-matrix");
-			const source = matrixEl ? matrixEl.textContent : "";
-			const graphe = {};
-			const regexTag = /<cos_([a-z0-9_]+)>([\s\S]*?)<\/cos_\1>/gi;
-			let match;
-
-			while ((match = regexTag.exec(source)) !== null) {
-				const sourceId = match[1].toUpperCase();
-				const contenu = match[2].trim();
-				const [valRaw, attrRaw, tasksRaw] = contenu.split("↔️").map(s => s.trim());
-
-				const tasks = (tasksRaw && tasksRaw !== "none")
-					? tasksRaw.split(/[\s,>+]+/).map(t => t.trim().toUpperCase()).filter(Boolean)
-					: [];
-
-				(graphe[sourceId] ||= []).push({
-					targetId: sourceId,
-					value: valRaw || "none",
-					attributs: parseAttributs(attrRaw),
-					tasks
-				});
-			}
-			return graphe;
-		}
-
-		function getTypeFromId(id) {
-			const prefix = id.replace(/[0-9]+$/, "");
-			return COS_LIB[prefix] ? prefix : "DOM";
-		}
-
-		const grapheSynergie = compilerCOS();
-
-		function executerSynergie(nodeId, payload, path = new Set()) {
-			if (path.has(nodeId)) return;
-			const nextPath = new Set(path);
-			nextPath.add(nodeId);
-
-			const regles = grapheSynergie[nodeId] || [];
-			regles.forEach(regle => {
-				const libType = getTypeFromId(nodeId);
-				const handler = COS_LIB[libType];
-				const nextTasks = handler ? handler({ ...regle, payload }) : regle.tasks;
-
-				(nextTasks || []).forEach(nextId => {
-					executerSynergie(nextId, payload, nextPath);
-				});
-			});
-		}
-
-		/* =========================================================
-		   3. MOTEUR GRAPHIQUE (Ondes + Traînées Feux d'artifice)
-		   ========================================================= */
-		const resize = () => { fx.width = innerWidth; fx.height = innerHeight; };
-		addEventListener("resize", resize);
-		resize();
-
-		function drawWaves() {
-			const waveCount = 8;
-			wavePhase += waveSpeed + waveBoost;
-			waveBoost *= 0.965;
-
-			for (let w = 0; w < waveCount; w++) {
-				ctx.beginPath();
-				const baseY = (fx.height / (waveCount + 1)) * (w + 1);
-				const amp = 20 + w * 6 + waveBoost * 95;
-				const freq = 0.004 + w * 0.0008;
-
-				ctx.strokeStyle = w % 2 === 0
-					? `rgba(56, 189, 248, ${0.15 + waveBoost * 0.45})`
-					: `rgba(244, 114, 182, ${0.13 + waveBoost * 0.45})`;
-				ctx.lineWidth = 1.6;
-
-				for (let x = 0; x <= fx.width; x += 12) {
-					const y = baseY + Math.sin(x * freq + wavePhase + w * 0.9) * amp;
-					if (x === 0) ctx.moveTo(x, y);
-					else ctx.lineTo(x, y);
-				}
-				ctx.stroke();
-			}
-		}
-
-		(function loop() {
-			// Effet de traînée lumineuse pour les feux d'artifice
-			ctx.fillStyle = "rgba(3, 5, 8, 0.25)";
-			ctx.fillRect(0, 0, fx.width, fx.height);
-
-			drawWaves();
-
-			for (let i = pts.length - 1; i >= 0; i--) {
-				const p = pts[i];
-				p.x += p.vx;
-				p.y += p.vy;
-				p.vx *= 0.97;
-				p.vy = p.vy * 0.97 + p.gravity;
-				p.life -= p.decay;
-
-				if (p.life <= 0) {
-					pts.splice(i, 1);
-					continue;
-				}
-
-				ctx.save();
-				ctx.globalAlpha = Math.max(p.life, 0);
-				ctx.fillStyle = p.color;
-				ctx.shadowBlur = 12;
-				ctx.shadowColor = p.color;
-				ctx.fillRect(p.x, p.y, p.size, p.size);
-				ctx.restore();
-			}
-
-			requestAnimationFrame(loop);
-		})();
-
-		const getCoords = e => ({
-			x: e.clientX || innerWidth / 2,
-			y: e.clientY || innerHeight / 2
-		});
-
-		nodes.BTN1.addEventListener("click", e => {
-			e.stopPropagation();
-			getAudioContext();
-			executerSynergie("BTN1", getCoords(e));
-		});
-
-		nodes.BOX1.addEventListener("click", e => {
-			getAudioContext();
-			executerSynergie("BOX1", getCoords(e));
-		});
-	</script>
+	<script>const R=document.documentElement.style,X=fx.getContext("2d"),P=[],RG=[],BM=[],G={};let on=0,cnt=0,note="C4",frq=261.6,ac,wp=0,wb=0,lx=innerWidth/2,ly=innerHeight/2;const aud=()=>{ac??=new(window.AudioContext||window.webkitAudioContext);ac.state==="suspended"&&ac.resume();return ac},fw=(x,y,n,v,g,s)=>{const c=["#ff2a85","#00f5d4","#fee440","#9b5de5","#4ade80","#fb923c","#fff"];for(let i=0;i<n;i++){const a=6.283*i/n+(Math.random()-.5)*.2,vl=1.8+Math.random()*v;P.push({x,y,vx:Math.cos(a)*vl,vy:Math.sin(a)*vl,g,s,l:1,dc:.012+Math.random()*.012,c:c[i%7]})}},tone=(w,f1,f2,d,g,dl=0)=>{const u=aud(),s=u.currentTime+dl,o=u.createOscillator(),gn=u.createGain();o.type=w;o.frequency.setValueAtTime(f1,s);o.frequency.exponentialRampToValueAtTime(f2,s+d);gn.gain.setValueAtTime(.001,s);gn.gain.linearRampToValueAtTime(g,s+.015);gn.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(gn);gn.connect(u.destination);o.start(s);o.stop(s+d+.02)},L={JS:({v,a,t})=>(v==="tg"&&(on=!on),a[0]&&cnt++,t),PAD:({a,t})=>(frq=+a[0],note=a[1],t),C:({v,a,t})=>(v==="th"?(["--c0","--bd","--glow","--sub"].forEach((k,i)=>R.setProperty(k,a[i*2+!on])),R.setProperty("--hue",on?"18deg":"0deg")):R.setProperty("--sc",a[+!on]),t),FX:({a,t,p})=>{const d=+a[4],r=()=>fw(p.x+(d?(Math.random()-.5)*140:0),p.y+(d?(Math.random()-.5)*90:0),+a[0],+a[1],+a[2],+a[3]);d?setTimeout(r,d):r();return t},RG:({a,t,p})=>{for(let i=0;i<+a[0];i++)RG.push({x:p.x,y:p.y,r:8+i*14,m:+a[1],c:a[2],l:1});return t},BM:({a,t,p})=>(BM.push({x1:lx,y1:ly,x2:p.x,y2:p.y,c:a[1],l:1,n:+a[0]}),lx=p.x,ly=p.y,t),WV:({a,t})=>(wb=Math.min(wb+(+a[0]),+a[1]),t),AU:({v,a,t})=>(v==="nt"?(tone("triangle",frq,frq*(+a[0]),+a[1],+a[2]),tone("sine",frq*2,frq*2,+a[1],+a[2]*.5)):tone(a[0],+a[1],+a[2],+a[3],+a[4],+a[5]),t),SH:({a,t})=>(BOX1.classList.add(a[0]),setTimeout(()=>BOX1.classList.remove(a[0]),+a[1]),t),DOM:({id,v,a,t})=>{const e=window[id];if(e&&(v==="tx"||v==="ct"))e.textContent=v==="tx"?a[+!on]:`${a[0]}${cnt} | Note : ${note}`;return t}};cm.textContent.trim().split("\n").forEach(r=>{const l=r.trim(),c=l.indexOf(":"),[v,a,t]=l.slice(c+1).split("|");l.slice(1,c).split(",").forEach(id=>(G[id]||=[]).push({id,v,a:a==="0"?[]:a.split(";"),t:t==="0"?[]:t.split(",")}))});const run=(id,p,s=new Set())=>{if(s.has(id))return;const n=new Set(s);n.add(id);(G[id]||[]).forEach(r=>(L[id.replace(/\d+$/,"")]||L.DOM)({...r,p}).forEach(x=>run(x,p,n)))};(onresize=()=>{fx.width=innerWidth;fx.height=innerHeight})();(function lp(){X.fillStyle="rgba(3,5,8,.24)";X.fillRect(0,0,fx.width,fx.height);wp+=.025+wb;wb*=.965;for(let w=0;w<8;w++){X.beginPath();const by=fx.height/9*(w+1),am=20+w*6+wb*95,fr=.004+w*.0008;X.strokeStyle=w%2?`rgba(244,114,182,${.13+wb*.45})`:`rgba(56,189,248,${.15+wb*.45})`;X.lineWidth=1.6;for(let x=0;x<=fx.width;x+=12){const y=by+Math.sin(x*fr+wp+w*.9)*am;x?X.lineTo(x,y):X.moveTo(x,y)}X.stroke()}for(let i=RG.length-1;i>=0;i--){const g=RG[i];g.r+=(g.m-g.r)*.12;g.l-=.03;if(g.l<=0){RG.splice(i,1);continue}X.strokeStyle=g.c;X.globalAlpha=g.l;X.lineWidth=2.5;X.beginPath();X.arc(g.x,g.y,g.r,0,6.283);X.stroke()}for(let i=BM.length-1;i>=0;i--){const b=BM[i];b.l-=.05;if(b.l<=0){BM.splice(i,1);continue}X.strokeStyle=b.c;X.globalAlpha=b.l;X.lineWidth=2;X.beginPath();X.moveTo(b.x1,b.y1);for(let k=1;k<b.n;k++){const t=k/b.n;X.lineTo(b.x1+(b.x2-b.x1)*t+(Math.random()-.5)*28,b.y1+(b.y2-b.y1)*t+(Math.random()-.5)*28)}X.lineTo(b.x2,b.y2);X.stroke()}for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+p.g;p.l-=p.dc;if(p.l<=0){P.splice(i,1);continue}X.globalAlpha=p.l;X.fillStyle=p.c;X.fillRect(p.x,p.y,p.s,p.s)}X.globalAlpha=1;requestAnimationFrame(lp)})();document.onclick=e=>{const el=e.target.closest("[data-cos]");if(el){aud();run(el.dataset.cos,{x:e.clientX||innerWidth/2,y:e.clientY||innerHeight/2})}}</script>
 </body>
 </html>
