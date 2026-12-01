@@ -4,7 +4,7 @@
 <head>
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>hello world — COS v2 (Connections of Synergy)</title>
+	<title>hello world — COS v2.1 (Bibliothèque &amp; Typage &lt;cos_id&gt;)</title>
 	<style>
 		:root {
 			--bg: radial-gradient(circle at 50% 30%, #0b0f1d, #030508 75%, #010204);
@@ -14,8 +14,8 @@
 		}
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 
-		/* Masquage strict du bloc logique COS v2 dans le rendu visuel */
-		Value, co { display: none !important; }
+		/* Masquage du bloc logique dans le navigateur */
+		Value { display: none !important; }
 
 		body {
 			min-height: 100vh;
@@ -79,123 +79,180 @@
 
 	<div class="box" data-cos="BOX1" title="Cliquez sur la bannière pour accélérer les fils ondulatoires">
 		<h1 data-cos="H1">hello world</h1>
-		<p data-cos="P1">HTML ↔️ CSS ↔️ JS · COS v2</p>
+		<p data-cos="P1">HTML ↔️ CSS ↔️ JS · COS v2.1</p>
 		<button id="btn" data-cos="BTN1">Déclencher</button>
 	</div>
 
 	<script>
 		/* =========================================================
-		   MOTEUR COS v2 — Connections of Synergy (Syntaxor Core)
+		   1. BIBLIOTHÈQUE COS_LIB (Appelée selon le type de connexion)
 		   ========================================================= */
-		function compilerCOSv2(sourceHTML) {
-			const valueMatch = sourceHTML.match(/<Value>([\s\S]*?)<\/Value>/i);
-			const blocValue = valueMatch ? valueMatch[1] : "";
-
-			const chaines = [];
-			const regexCo = /<co\s*([^>\s]+)\s*>/gi;
-			let match;
-
-			while ((match = regexCo.exec(blocValue)) !== null) {
-				const noeuds = match[1].split("↔️").map(n => n.trim()).filter(Boolean);
-				if (noeuds.length >= 2) chaines.push(noeuds);
-			}
-
-			const synergie = {};
-			chaines.forEach(chaine => {
-				for (let i = 0; i < chaine.length - 1; i++) {
-					const src = chaine[i];
-					const dst = chaine[i + 1];
-					(synergie[src] ||= new Set()).add(dst);
-				}
-			});
-
-			return { chaines, synergie };
-		}
-
-		// Nettoyage des opérateurs verticaux ↕️ du DOM pour un affichage 100% propre
-		document.body.childNodes.forEach(node => {
-			if (node.nodeType === Node.TEXT_NODE && node.textContent.includes("↕️")) {
-				node.textContent = node.textContent.replace(/↕️/g, "");
-			}
-		});
-		document.documentElement.childNodes.forEach(node => {
-			if (node.nodeType === Node.TEXT_NODE && node.textContent.includes("↕️")) {
-				node.textContent = node.textContent.replace(/↕️/g, "");
-			}
-		});
-
-		// Compilation en direct du bloc <Value> présent dans la page
-		const { synergie } = compilerCOSv2(document.documentElement.innerHTML);
-
-		// Indexation des éléments HTML liés via data-cos
-		const nodes = {};
-		document.querySelectorAll("[data-cos]").forEach(el => {
-			nodes[el.dataset.cos.trim()] = el;
-		});
-
-		// Initialisation Canvas, Ondes et Audio
 		const root = document.documentElement;
 		const fx = document.getElementById("fx");
 		const ctx = fx.getContext("2d");
 		const pts = [];
-		let on = false, ac;
+		let stateOn = false, ac;
 		let wavePhase = 0, waveSpeed = 0.025, waveBoost = 0;
 
-		const resize = () => { fx.width = innerWidth; fx.height = innerHeight; };
-		addEventListener("resize", resize);
-		resize();
+		const nodes = {};
+		document.querySelectorAll("[data-cos]").forEach(el => {
+			nodes[el.dataset.cos.trim().toUpperCase()] = el;
+		});
 
-		// Définition des actions par nœud logique
-		const actions = {
-			JS1: () => { on = !on; },
-			C1: () => {
-				root.style.setProperty("--bg", on
+		const COS_LIB = {
+			// Type JS : gestion d'état et bascule logique
+			JS: ({ value, attributs, tasks }) => {
+				if (value === "toggle") stateOn = !stateOn;
+				if (attributs.log) console.log("[COS JS]", attributs.log, "→", stateOn);
+				return tasks;
+			},
+
+			// Type C (CSS / Style) : mutation des variables CSS et attributs visuels
+			C: ({ value, attributs, tasks }) => {
+				const active = value === "sync" ? stateOn : Boolean(value);
+				root.style.setProperty("--bg", active
 					? "radial-gradient(circle at 50% 30%, #17092b, #04060c 75%, #010204)"
 					: "radial-gradient(circle at 50% 30%, #0b0f1d, #030508 75%, #010204)");
-				root.style.setProperty("--bd", on ? "#facc15" : "#38bdf8");
-				root.style.setProperty("--sc", on ? "1.06" : "1");
-				root.style.setProperty("--sub", on ? "#fde047" : "#7dd3fc");
-				if (nodes.P1) {
-					nodes.P1.textContent = on ? "Synergie COS v2 active · ondes accélérées" : "HTML ↔️ CSS ↔️ JS · COS v2";
-				}
+				root.style.setProperty("--bd", active ? (attributs.bdOn || "#facc15") : (attributs.bdOff || "#38bdf8"));
+				root.style.setProperty("--sc", active ? (attributs.scaleOn || "1.06") : "1");
+				root.style.setProperty("--sub", active ? "#fde047" : "#7dd3fc");
+				return tasks;
 			},
-			FX1: ({ x, y }) => {
-				waveBoost = Math.min(waveBoost + 0.14, 0.45);
-				const cols = ["#ff2a85", "#00f5d4", "#fee440", "#9b5de5", "#4ade80"];
-				for (let i = 0; i < 40; i++) {
-					const a = (Math.PI * 2 * i) / 40;
-					const v = 2 + Math.random() * 4.5;
-					pts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c: cols[i % 5] });
+
+			// Type FX (Effets Canvas) : ondes sinusoïdales + explosion de particules
+			FX: ({ value, attributs, tasks, payload }) => {
+				const boost = parseFloat(attributs.boost || "0.14");
+				waveBoost = Math.min(waveBoost + boost, 0.45);
+
+				if (value === "burst") {
+					const count = parseInt(attributs.count || "40", 10);
+					const cols = ["#ff2a85", "#00f5d4", "#fee440", "#9b5de5", "#4ade80"];
+					for (let i = 0; i < count; i++) {
+						const a = (Math.PI * 2 * i) / count;
+						const v = 2 + Math.random() * 4.5;
+						pts.push({ x: payload.x, y: payload.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c: cols[i % 5] });
+					}
 				}
+				return tasks;
 			},
-			AU1: () => {
+
+			// Type AU (Audio WebAudio) : synthèse sonore paramétrée
+			AU: ({ value, attributs, tasks }) => {
 				ac = ac || new (AudioContext || webkitAudioContext)();
 				const t = ac.currentTime;
 				const o = ac.createOscillator();
 				const g = ac.createGain();
-				o.type = "square";
-				o.frequency.setValueAtTime(340, t);
-				o.frequency.exponentialRampToValueAtTime(920, t + 0.15);
+				o.type = attributs.wave || "square";
+				o.frequency.setValueAtTime(parseFloat(attributs.f1 || "340"), t);
+				o.frequency.exponentialRampToValueAtTime(parseFloat(attributs.f2 || "920"), t + 0.15);
 				g.gain.setValueAtTime(0.06, t);
 				g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
 				o.connect(g);
 				g.connect(ac.destination);
 				o.start(t);
 				o.stop(t + 0.16);
+				return tasks;
+			},
+
+			// Type DOM générique (P, H, BOX, BODY, BTN) : mise à jour texte & attributs HTML
+			DOM: ({ targetId, value, attributs, tasks }) => {
+				const el = nodes[targetId];
+				if (!el) return tasks;
+				if (value === "statusText") {
+					el.textContent = stateOn ? (attributs.on || "Actif") : (attributs.off || "Inactif");
+				} else if (value && value !== "none") {
+					el.textContent = value;
+				}
+				Object.entries(attributs).forEach(([k, v]) => {
+					if (k !== "on" && k !== "off") el.setAttribute(k, v);
+				});
+				return tasks;
 			}
 		};
 
-		// Propagateur de synergie (avec protection anti-boucle infinie)
-		const runSynergy = (key, payload, visited = new Set()) => {
-			if (visited.has(key)) return;
-			visited.add(key);
-			if (actions[key]) actions[key](payload);
-			if (synergie[key]) {
-				synergie[key].forEach(nextKey => runSynergy(nextKey, payload, visited));
-			}
-		};
+		/* =========================================================
+		   2. PARSEUR <cos_id> value ↔️ attributs ↔️ tasks </cos_id>
+		   ========================================================= */
+		function parseAttributs(raw) {
+			const attrs = {};
+			if (!raw || raw === "none" || raw === "-") return attrs;
+			raw.split(",").forEach(pair => {
+				const [k, v] = pair.split("=").map(s => s.trim());
+				if (k) attrs[k] = v !== undefined ? v : true;
+			});
+			return attrs;
+		}
 
-		// Rendu des fils ondulatoires
+		function compilerCOSv21(sourceHTML) {
+			// Nettoyage des opérateurs verticaux ↕️ hors du rendu
+			[document.documentElement, document.body].forEach(rootNode => {
+				rootNode.childNodes.forEach(node => {
+					if (node.nodeType === Node.TEXT_NODE && node.textContent.includes("↕️")) {
+						node.textContent = node.textContent.replace(/↕️/g, "");
+					}
+				});
+			});
+
+			const valueMatch = sourceHTML.match(/<Value>([\s\S]*?)<\/Value>/i);
+			const blocValue = valueMatch ? valueMatch[1] : "";
+
+			// Capture <cos_btn1> value ↔️ attributs ↔️ tasks </cos_btn1>
+			const graphe = {};
+			const regexTag = /<cos_([a-z0-9_]+)>([\s\S]*?)<\/cos_\1>/gi;
+			let match;
+
+			while ((match = regexTag.exec(blocValue)) !== null) {
+				const sourceId = match[1].toUpperCase();
+				const contenu = match[2].trim();
+				const [valRaw, attrRaw, tasksRaw] = contenu.split("↔️").map(s => s.trim());
+
+				const tasks = (tasksRaw && tasksRaw !== "none")
+					? tasksRaw.split(/[\s,>+]+/).map(t => t.trim().toUpperCase()).filter(Boolean)
+					: [];
+
+				(graphe[sourceId] ||= []).push({
+					targetId: sourceId,
+					value: valRaw || "none",
+					attributs: parseAttributs(attrRaw),
+					tasks
+				});
+			}
+			return graphe;
+		}
+
+		// Détermine automatiquement le type de bibliothèque à appeler selon le préfixe (JS1 -> JS, FX1 -> FX, P1 -> DOM)
+		function getTypeFromId(id) {
+			const prefix = id.replace(/[0-9]+$/, "");
+			return COS_LIB[prefix] ? prefix : "DOM";
+		}
+
+		const grapheSynergie = compilerCOSv21(document.documentElement.innerHTML);
+
+		// Exécuteur récursif appelant la bibliothèque COS_LIB
+		function executerSynergie(nodeId, payload, visited = new Set()) {
+			const visitKey = nodeId + "_" + visited.size;
+			if (visited.has(nodeId)) return;
+			visited.add(nodeId);
+
+			const regles = grapheSynergie[nodeId] || [];
+			regles.forEach(regle => {
+				const libType = getTypeFromId(nodeId);
+				const handler = COS_LIB[libType];
+				const nextTasks = handler ? handler({ ...regle, payload }) : regle.tasks;
+
+				(nextTasks || []).forEach(nextId => {
+					executerSynergie(nextId, payload, new Set(visited));
+				});
+			});
+		}
+
+		/* =========================================================
+		   3. RENDU CANVAS & ÉCOUTEURS D'ÉVÉNEMENTS
+		   ========================================================= */
+		const resize = () => { fx.width = innerWidth; fx.height = innerHeight; };
+		addEventListener("resize", resize);
+		resize();
+
 		function drawWaves() {
 			const waveCount = 7;
 			wavePhase += waveSpeed + waveBoost;
@@ -221,7 +278,6 @@
 			}
 		}
 
-		// Boucle principale 60 FPS
 		(function loop() {
 			ctx.clearRect(0, 0, fx.width, fx.height);
 			drawWaves();
@@ -248,33 +304,25 @@
 
 		nodes.BTN1.addEventListener("click", e => {
 			e.stopPropagation();
-			runSynergy("BTN1", getCoords(e));
+			executerSynergie("BTN1", getCoords(e));
 		});
 
 		nodes.BOX1.addEventListener("click", e => {
-			runSynergy("BOX1", getCoords(e));
+			executerSynergie("BOX1", getCoords(e));
 		});
 	</script>
 ↕️
 	<Value>
 	↕️
-	<cos BTN1↔️JS1↔️C1↔️BODY1>
-		<cos BTN1↔️FX1>
-			<cos BTN1↔️AU1>
-				<cos BOX1↔️FX1>
-					<cos C1↔️BOX1>
-						<cos C1↔️H1>
-							<cos C1↔️P1>
-							</cos>
-						</cos>
-					</cos>
-				</cos>
-			</cos>
-		</cos>
-	</cos>
+	<cos_btn1> none ↔️ role=trigger ↔️ JS1, FX1, AU1 </cos_btn1>
+	<cos_box1> none ↔️ zone=banner ↔️ FX1 </cos_box1>
+	<cos_js1> toggle ↔️ log=BasculeEtat ↔️ C1, P1 </cos_js1>
+	<cos_c1> sync ↔️ bdOn=#facc15, bdOff=#38bdf8, scaleOn=1.06 ↔️ BODY1, BOX1, H1 </cos_c1>
+	<cos_fx1> burst ↔️ count=45, boost=0.16 ↔️ none </cos_fx1>
+	<cos_au1> synth ↔️ wave=square, f1=340, f2=920 ↔️ none </cos_au1>
+	<cos_p1> statusText ↔️ on=Synergie COS v2.1 active · ondes accélérées, off=HTML ↔️ CSS ↔️ JS · COS v2.1 ↔️ none </cos_p1>
 	↕️
-</Value>
-
+	</Value>
 </body>
 ↕️
 </html>
